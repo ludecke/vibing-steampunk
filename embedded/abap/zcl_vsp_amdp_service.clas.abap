@@ -325,7 +325,7 @@ CLASS zcl_vsp_amdp_service IMPLEMENTATION.
               lr_session->context_id = ''.
               lv_json = |{ lv_json }{ lv_brace_open }"kind":"on_execution_end"|.
               lv_json = |{ lv_json },"context_id":"{ ls_resp-values-on_execution_end-context_id }"|.
-              lv_json = |{ lv_json },"aborted":{ COND #( WHEN ls_resp-values-on_execution_end-execution_aborted = abap_true THEN 'true' ELSE 'false' ) }{ lv_brace_close }|.
+              lv_json = |{ lv_json },"aborted":{ COND string( WHEN ls_resp-values-on_execution_end-execution_aborted = abap_true THEN 'true' ELSE 'false' ) }{ lv_brace_close }|.
 
             WHEN 'ON_TOGGLE_BREAKPOINTS'.
               lv_json = |{ lv_json }{ lv_brace_open }"kind":"on_toggle_breakpoints"|.
@@ -654,7 +654,7 @@ CLASS zcl_vsp_amdp_service IMPLEMENTATION.
 
           lo_dbg_main->start(
             EXPORTING
-              im_for_user          = CONV #( sy-uname )
+              im_for_user          = sy-uname
               im_dbg_cascade_mode  = lv_cascade
               im_kill_active_dbg   = abap_true
             IMPORTING
@@ -787,7 +787,7 @@ CLASS zcl_vsp_amdp_service IMPLEMENTATION.
               lr_session->context_id = ''.
               lv_json = |{ lv_json }{ lv_brace_open }"kind":"on_execution_end"|.
               lv_json = |{ lv_json },"context_id":"{ ls_resp-values-on_execution_end-context_id }"|.
-              lv_json = |{ lv_json },"aborted":{ COND #( WHEN ls_resp-values-on_execution_end-execution_aborted = abap_true THEN 'true' ELSE 'false' ) }{ lv_brace_close }|.
+              lv_json = |{ lv_json },"aborted":{ COND string( WHEN ls_resp-values-on_execution_end-execution_aborted = abap_true THEN 'true' ELSE 'false' ) }{ lv_brace_close }|.
 
             WHEN OTHERS.
               lv_json = |{ lv_json }{ lv_brace_open }"kind":"{ ls_resp-kind }"{ lv_brace_close }|.
@@ -846,11 +846,11 @@ CLASS zcl_vsp_amdp_service IMPLEMENTATION.
     DATA lv_pattern TYPE string.
     lv_pattern = |"{ iv_name }"\\s*:\\s*"([^"]*)"|.
 
-    FIND REGEX lv_pattern IN iv_params SUBMATCHES rv_value.
+    FIND PCRE lv_pattern IN iv_params SUBMATCHES rv_value.
     IF sy-subrc <> 0.
       " Try numeric value
       lv_pattern = |"{ iv_name }"\\s*:\\s*(\\d+)|.
-      FIND REGEX lv_pattern IN iv_params SUBMATCHES rv_value.
+      FIND PCRE lv_pattern IN iv_params SUBMATCHES rv_value.
     ENDIF.
   ENDMETHOD.
 
