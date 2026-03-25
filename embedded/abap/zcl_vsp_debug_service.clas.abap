@@ -329,7 +329,7 @@ CLASS zcl_vsp_debug_service IMPLEMENTATION.
                       |"host":"{ escape_json( lv_host ) }",| &&
                       |"user":"{ ls_debuggee-debuggee_user }",| &&
                       |"program":"{ escape_json( lv_prog ) }",| &&
-                      |"sameServer":{ COND #( WHEN ls_debuggee-is_same_server IS NOT INITIAL THEN 'true' ELSE 'false' ) }| &&
+                      |"sameServer":{ COND string( WHEN ls_debuggee-is_same_server IS NOT INITIAL THEN 'true' ELSE 'false' ) }| &&
                       |{ lv_brace_close }|.
           ENDLOOP.
 
@@ -609,8 +609,8 @@ CLASS zcl_vsp_debug_service IMPLEMENTATION.
                     |"include":"{ escape_json( lv_incl ) }",| &&
                     |"line":{ ls_frame-line },| &&
                     |"procedure":"{ escape_json( lv_proc ) }",| &&
-                    |"active":{ COND #( WHEN ls_frame-flg_active IS NOT INITIAL THEN 'true' ELSE 'false' ) },| &&
-                    |"system":{ COND #( WHEN ls_frame-flg_sysprog IS NOT INITIAL THEN 'true' ELSE 'false' ) }| &&
+                    |"active":{ COND string( WHEN ls_frame-flg_active IS NOT INITIAL THEN 'true' ELSE 'false' ) },| &&
+                    |"system":{ COND string( WHEN ls_frame-flg_sysprog IS NOT INITIAL THEN 'true' ELSE 'false' ) }| &&
                     |{ lv_brace_close }|.
         ENDLOOP.
 
@@ -861,10 +861,10 @@ CLASS zcl_vsp_debug_service IMPLEMENTATION.
           id      = is_message-id
           success = abap_true
           data    = |{ lv_brace_open }"breakpointId":"{ lv_bp_id }","kind":"{ lv_kind }","registered":true| &&
-                    COND #( WHEN lv_program IS NOT INITIAL THEN |,"program":"{ escape_json( lv_program ) }"| ELSE '' ) &&
-                    COND #( WHEN lv_uri IS NOT INITIAL THEN |,"uri":"{ escape_json( lv_uri ) }","line":{ lv_line }| ELSE '' ) &&
-                    COND #( WHEN lv_exception IS NOT INITIAL THEN |,"exception":"{ escape_json( lv_exception ) }"| ELSE '' ) &&
-                    COND #( WHEN lv_statement IS NOT INITIAL THEN |,"statement":"{ escape_json( lv_statement ) }"| ELSE '' ) &&
+                    COND string( WHEN lv_program IS NOT INITIAL THEN |,"program":"{ escape_json( lv_program ) }"| ELSE '' ) &&
+                    COND string( WHEN lv_uri IS NOT INITIAL THEN |,"uri":"{ escape_json( lv_uri ) }","line":{ lv_line }| ELSE '' ) &&
+                    COND string( WHEN lv_exception IS NOT INITIAL THEN |,"exception":"{ escape_json( lv_exception ) }"| ELSE '' ) &&
+                    COND string( WHEN lv_statement IS NOT INITIAL THEN |,"statement":"{ escape_json( lv_statement ) }"| ELSE '' ) &&
                     |{ lv_brace_close }|
         ).
 
@@ -983,8 +983,8 @@ CLASS zcl_vsp_debug_service IMPLEMENTATION.
     DATA lv_listener TYPE string.
 
     lv_bp_count = lines( mt_breakpoints ).
-    lv_attached = COND #( WHEN mo_dbg_session IS NOT INITIAL THEN 'true' ELSE 'false' ).
-    lv_listener = COND #( WHEN mv_listener_active = abap_true THEN 'true' ELSE 'false' ).
+    lv_attached = COND string( WHEN mo_dbg_session IS NOT INITIAL THEN 'true' ELSE 'false' ).
+    lv_listener = COND string( WHEN mv_listener_active = abap_true THEN 'true' ELSE 'false' ).
 
     rs_response = VALUE #(
       id      = is_message-id
@@ -995,7 +995,7 @@ CLASS zcl_vsp_debug_service IMPLEMENTATION.
                 |"attached":{ lv_attached },| &&
                 |"attachedDebuggee":"{ escape_json( mv_attached_debuggee ) }",| &&
                 |"listenerActive":{ lv_listener },| &&
-                |"debuggingAvailable":{ COND #( WHEN cl_tpdapi_service=>is_debugging_available( ) IS NOT INITIAL THEN 'true' ELSE 'false' ) }| &&
+                |"debuggingAvailable":{ COND string( WHEN cl_tpdapi_service=>is_debugging_available( ) IS NOT INITIAL THEN 'true' ELSE 'false' ) }| &&
                 |{ lv_brace_close }|
     ).
   ENDMETHOD.
