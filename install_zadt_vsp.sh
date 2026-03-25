@@ -11,7 +11,8 @@
 #   - vsp binary installed (/usr/local/bin/sap/vsp)
 #   - System profile configured in ~/.vsp.json
 #   - Password available via VSP_<SYSTEM>_PASSWORD env var or Keychain
-#   - Package $ZADT_VSP must NOT exist (clean install)
+#   - Package $ZADT_VSP will be created automatically if needed
+#
 #
 # This script deploys using 'vsp deploy' which handles create + activate.
 # The 'vsp install zadt-vsp' command has known bugs on some systems,
